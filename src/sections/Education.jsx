@@ -30,7 +30,7 @@ const Education = ({ education = [] }) => {
                     className="relative flex flex-col md:flex-row items-stretch"
                   >
                     {/* Node Dot Indicator */}
-                    <div className="absolute left-4 md:left-1/2 -translate-x-[7px] md:-translate-x-1/2 w-4.5 h-4.5 rounded-full bg-violet-600 border-4 border-[#030014] z-20 shadow-md"></div>
+                    <div className="absolute left-4 md:left-1/2 -translate-x-[7px] md:-translate-x-1/2 w-4.5 h-4.5 rounded-full bg-violet-600 border-4 border-[#030014] z-20 shadow-md pulse-glow-node"></div>
 
                     {/* Timeline Content Block */}
                     <div className={`w-full md:w-1/2 pl-10 md:pl-0 flex ${isEven ? 'md:justify-end md:pr-10' : 'md:justify-start md:pl-10 md:order-2'}`}>

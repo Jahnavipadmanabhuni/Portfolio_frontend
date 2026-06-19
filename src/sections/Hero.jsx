@@ -49,8 +49,6 @@ const Hero = ({ profile }) => {
   const icons = [
     { key: 'github', icon: <Github size={20} />, href: socialLinks.github },
     { key: 'linkedin', icon: <Linkedin size={20} />, href: socialLinks.linkedin },
-    { key: 'twitter', icon: <Twitter size={20} />, href: socialLinks.twitter },
-    { key: 'instagram', icon: <Instagram size={20} />, href: socialLinks.instagram },
     { key: 'email', icon: <Mail size={20} />, href: socialLinks.email ? `mailto:${socialLinks.email}` : '' }
   ];
 
@@ -60,9 +58,10 @@ const Hero = ({ profile }) => {
 
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden z-10">
-      {/* Background glow spots */}
-      <div className="glow-spot bg-violet-600 top-20 left-10 w-96 h-96"></div>
-      <div className="glow-spot bg-cyan-600 bottom-10 right-10 w-96 h-96"></div>
+      {/* Background glow spots with floating animations */}
+      <div className="glow-spot bg-violet-600 top-10 left-[5%] w-96 h-96"></div>
+      <div className="glow-spot-2 bg-cyan-600 bottom-10 right-[5%] w-[450px] h-[450px]"></div>
+      <div className="glow-spot bg-fuchsia-600 top-1/2 left-[45%] w-80 h-80 opacity-[0.08]"></div>
 
       <div className="max-w-7xl mx-auto px-6 w-full grid md:grid-cols-12 gap-12 items-center relative z-10">
         
@@ -167,17 +166,21 @@ const Hero = ({ profile }) => {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, type: "spring", stiffness: 100 }}
+            whileHover={{ scale: 1.03 }}
             className="relative"
           >
-            {/* Gradient ring */}
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-violet-600 to-cyan-400 blur-lg opacity-40 animate-pulse"></div>
+            {/* Blurred glow behind the rotating container */}
+            <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-violet-600 to-cyan-400 blur-2xl opacity-50 animate-pulse"></div>
             
-            <div className="relative p-1.5 rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
-              <img
-                src={profile?.profile_image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400&h=400"}
-                alt={profile?.name || "Profile"}
-                className="w-64 h-64 md:w-80 md:h-80 object-cover rounded-xl shadow-2xl"
-              />
+            {/* Rotating border container */}
+            <div className="gradient-border-container">
+              <div className="relative bg-[#030014] rounded-[20px] overflow-hidden p-1 flex items-center justify-center">
+                <img
+                  src={profile?.profile_image || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400&h=400"}
+                  alt={profile?.name || "Profile"}
+                  className="w-64 h-64 md:w-80 md:h-80 object-cover rounded-[16px] shadow-2xl"
+                />
+              </div>
             </div>
           </motion.div>
         </div>

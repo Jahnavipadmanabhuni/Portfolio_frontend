@@ -41,6 +41,54 @@ const ProjectsManagement = () => {
     }));
   };
 
+  const handleProjectImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (file.size > 8 * 1024 * 1024) {
+      alert("File is too large! Please choose an image smaller than 8MB.");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.src = event.target.result;
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let width = img.width;
+        let height = img.height;
+
+        const MAX_WIDTH = 800;
+        const MAX_HEIGHT = 800;
+
+        if (width > height) {
+          if (width > MAX_WIDTH) {
+            height *= MAX_WIDTH / width;
+            width = MAX_WIDTH;
+          }
+        } else {
+          if (height > MAX_HEIGHT) {
+            width *= MAX_HEIGHT / height;
+            height = MAX_HEIGHT;
+          }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const base64Url = canvas.toDataURL('image/jpeg', 0.8);
+        setFormData(prev => ({
+          ...prev,
+          image: base64Url
+        }));
+      };
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleEditSelect = (project) => {
     setEditingId(project.id);
     setFormData({
@@ -192,15 +240,32 @@ const ProjectsManagement = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm text-gray-300 font-medium">Project Image URL</label>
-            <input
-              type="url"
-              name="image"
-              value={formData.image}
-              onChange={handleChange}
-              className="w-full glass-input p-3 text-sm"
-              placeholder="https://images.unsplash.com/photo-1555066931..."
-            />
+            <label className="text-sm text-gray-300 font-medium">Project Image</label>
+            <div className="flex flex-col sm:flex-row gap-3 items-center">
+              {formData.image && (
+                <img 
+                  src={formData.image} 
+                  alt="Preview" 
+                  className="w-16 h-12 rounded object-cover border border-white/10 shrink-0"
+                />
+              )}
+              <div className="flex-grow w-full">
+                <input
+                  type="text"
+                  name="image"
+                  value={formData.image}
+                  onChange={handleChange}
+                  placeholder="Paste image URL or choose file ->"
+                  className="w-full glass-input p-3 text-sm mb-2"
+                />
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleProjectImageUpload}
+                  className="block w-full text-xs text-gray-400 file:mr-4 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-violet-600 file:text-white hover:file:bg-violet-500 cursor-pointer"
+                />
+              </div>
+            </div>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-6">

@@ -19,8 +19,9 @@ const Experience = ({ experience = [] }) => {
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="glass-panel p-8 rounded-xl border border-white/5 shadow-lg flex flex-col md:flex-row gap-6 items-start hover:border-violet-500/20 transition-all duration-300 relative group"
+                whileHover={{ x: 6, scale: 1.01 }}
+                transition={{ duration: 0.3 }}
+                className="glass-panel p-8 rounded-xl border border-white/5 shadow-lg flex flex-col md:flex-row gap-6 items-start hover:border-violet-500/35 hover:shadow-violet-500/5 transition-all duration-300 relative group"
               >
                 {/* Visual Icon Node left side */}
                 <div className="p-3 bg-cyan-500/10 text-cyan-400 rounded-lg hidden md:block">

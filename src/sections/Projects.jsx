@@ -45,7 +45,9 @@ const Projects = ({ projects = [] }) => {
               <motion.div 
                 key={project.id}
                 variants={cardVariants}
-                className="glass-panel rounded-xl overflow-hidden border border-white/5 shadow-lg flex flex-col h-full hover:border-violet-500/20 hover:shadow-violet-500/5 transition-all duration-300 group"
+                whileHover={{ y: -8, scale: 1.02 }}
+                transition={{ duration: 0.3 }}
+                className="glass-panel rounded-xl overflow-hidden border border-white/5 shadow-lg flex flex-col h-full hover:border-violet-500/30 hover:shadow-violet-500/10 transition-all duration-300 group"
               >
                 {/* Image Wrap */}
                 <div className="relative h-48 w-full overflow-hidden bg-violet-950/20">
@@ -98,7 +100,7 @@ const Projects = ({ projects = [] }) => {
                       {project.technologies.map((tech, idx) => (
                         <span 
                           key={idx}
-                          className="px-2 py-0.5 rounded bg-violet-500/10 border border-violet-500/15 text-violet-400 text-xs font-semibold"
+                          className="px-2.5 py-1 rounded-md bg-violet-500/5 border border-violet-500/10 hover:border-violet-400/30 hover:bg-violet-500/10 text-violet-300 text-xs font-medium transition-all duration-200"
                         >
                           {tech}
                         </span>
